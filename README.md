@@ -275,8 +275,8 @@ in Windows PowerShell 5.1.
 
 ## Release
 
-Prepare `releases/vX.Y.Z.md` and keep the tag, `Cargo.toml` and both bootstrap
-scripts on the same version. Check the CI and release-check workflows on
+Keep the `vX.Y.Z` tag, `Cargo.toml` and both bootstrap scripts on the same
+version. Check the CI and release-check workflows on
 `main` before tagging. The [release workflow](.github/workflows/release.yml)
 signs and notarizes the Universal binary, builds the Windows and Linux
 executables and publishes all three with the Skill ZIP and `SHA256SUMS`.

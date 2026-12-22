@@ -16,7 +16,6 @@ jobs:
         run: |
           version="$(sed -n 's/^version = "\([^"]*\)"/\1/p' Cargo.toml | head -n 1)"
           test "$GITHUB_REF_NAME" = "v$version"
-          test -s "releases/v$version.md"
           grep -Fq "LEXMOUNT_WEBEXTRACT_CLI_VERSION:-$version}" skills/lexmount-webextract/scripts/bootstrap.sh
           grep -Fq "else { \"$version\" }" skills/lexmount-webextract/scripts/bootstrap.ps1
 
@@ -148,7 +147,12 @@ jobs:
       - run: rm -f -- *.sha256
       - uses: softprops/action-gh-release@v2
         with:
-          body_path: releases/${{ github.ref_name }}.md
+          body: |
+            Extract structured JSON from a public page or a saved DOM snapshot with the Rust SDK, CLI or Agent Skill.
+
+            Download the signed and notarized Universal binary for macOS 11+ (Apple Silicon and Intel), the Windows x64 executable, the static Linux x64 binary or the Skill ZIP. Verify your download against `SHA256SUMS`.
+
+            [Installation, authentication and examples](https://github.com/${{ github.repository }}/blob/${{ github.ref_name }}/README.md)
           fail_on_unmatched_files: true
           files: |
             webextract-cli-v*

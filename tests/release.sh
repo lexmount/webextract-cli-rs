@@ -30,8 +30,14 @@ for name in "$archive" "$asset"; do
   fi
 done
 
-test "$(unzip -Z1 "$archive" | wc -l)" -eq 8
-unzip -q "$archive" -d skill
+if [[ "$target" == *.exe ]]; then
+  # Git Bash on Windows runners does not include unzip.
+  SKILL_ZIP="$archive" powershell.exe -NoProfile -NonInteractive -Command \
+    'Expand-Archive -LiteralPath $env:SKILL_ZIP -DestinationPath skill -ErrorAction Stop'
+else
+  unzip -q "$archive" -d skill
+fi
+test "$(find skill -type f | wc -l)" -eq 8
 test -f skill/SKILL.md
 test ! -e skill/bin
 unset LEXMOUNT_WEBEXTRACT_CLI_VERSION LEXMOUNT_WEBEXTRACT_CLI_DOWNLOAD_BASE_URL LEXMOUNT_WEBEXTRACT_CLI_INSTALL_DIR

@@ -1,0 +1,9 @@
+/target/
+/dist/
+/skills/lexmount-webextract/bin/
+*.zip
+.env
+.env.*
+credentials.json
+*.p12
+*.p8

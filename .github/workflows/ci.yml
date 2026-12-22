@@ -44,7 +44,8 @@ jobs:
           sh tests/skill.sh "$binary"
 
   macos-release:
-    runs-on: macos-latest
+    # Run the Intel slice here and the Apple Silicon slice during release.
+    runs-on: macos-15-intel
     steps:
       - uses: actions/checkout@v7
       - uses: dtolnay/rust-toolchain@stable
